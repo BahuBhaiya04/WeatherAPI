@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Now</title>
+    <link rel="stylesheet" href="main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+
 </head>
 <body>
     
@@ -12,21 +18,41 @@
         <div class="logo">
         </div>
 
-        <nav>
-            <ul class="mainNavbar">
-                <li class="mainNavbarButton"></li>
-            </ul>
-        </nav>
-        
-        <div class="searchBar">
+        <div class="HeadingBox">
+            <h1 class = "heading">
+                Weather Now</h1>
+            <span class="headerSubtext">LocationHEHEHE</span>
         </div>
+        
+        <button class="searchBar">
+            <!-- <img src="/Assets/SearchSmbol.png" class="searchBarImage"> -->
+             <div class="test">
+                <svg width="20" viewBox="0 0 24 24" fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                </svg>
+            </div>
+            <span class="searchBarDiscription">Address, City or ZipCode</span>
+        </button>
 
+        
     </header>
 
 
 
     <main>
-
+        <nav class="mvpNavBar">
+            <ul class="mainNavbar">
+                <li class="mainNavbarButton"><button class="navBut">Home</button></li>
+                <li class="mainNavbarButton"><button class="navBut">Map</button></li>
+                <li class="mainNavbarButton"><button class="navBut">Forecast</button></li>
+                <li class="mainNavbarButton"><button class="navBut">Air Quality</button></li>
+            </ul>
+            <div class="underline"></div>
+        </nav>
+        
         <div class="loadingAnimation">
         </div>
 
@@ -51,6 +77,8 @@
         
     </main>
     
-    <script src="/API.js"></script>
+    <script src="/API.js "></script>
+    <script src="/main.js"></script>
+    <script src="/style.js"></script>
 </body>
 </html>

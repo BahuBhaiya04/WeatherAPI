@@ -3,41 +3,97 @@
 // user MuditSinghhh
 console.log("API.js loaded");
 
-
+const DEVMODE = true;
 const YOUR_API_KEY = '76c6cf4213ab0fdec55bf393704c8a22';
+
+
+console.log("GeoApiFile          ",JSON.parse(localStorage.getItem("GeoApiFile")));
+console.log("WeatherApiFile      ",JSON.parse(localStorage.getItem("WeatherApiFile")));
+
+
+
+
+
 //====================Location Coordinates===============\\
-let cityName = prompt("enter city name");
-let geoCodeApi = `http://api.openweathermap.org/geo/1.0/direct?q=${cityName}&limit=1&appid=${YOUR_API_KEY}`
 let latitude, longitude, weatherData;
-fetch(geoCodeApi)
-    .then((response)=>{
-        if (!response.ok) 
-            throw response;
 
-        return response.json();
-    })
+function getGeoData() {
+//=====DEvelopement===============================================================\\
+    if (DEVMODE) {
+        let data = JSON.parse(localStorage.getItem("GeoApiFile"));
+        return Promise.resolve(data)
+    }
+//===========================================================================\\
+    let cityName = prompt("enter city name");
+    const geoCodeApi = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&language=en&format=json`
 
+    return fetch(geoCodeApi)
+        .then((response)=>{
+            
+            if (!response.ok) {
+                throw response;
+            }
+            
+            return response.json();
+        })
+}
+
+
+getGeoData()
     .then((jsonFile)=>{
-        latitude = jsonFile[0].lat;
-        longitude = jsonFile[0].lon;
-        const WeatherApi = `https://api.openweathermap.org/data/4.0/onecall/current?lat=${latitude}&lon=${longitude}&appid=${YOUR_API_KEY}`;
+//=====DEvelopement=================================================================\\
+        if (DEVMODE) {
+            return Promise.resolve(JSON.parse(localStorage.getItem("WeatherApiFile")))
+        }
+//==================================================================================\\
+        
+localStorage.setItem(
+            "GeoApiFile",
+            JSON.stringify(jsonFile)
+        );
+
+        longitude = jsonFile.results[0].longitude;
+        latitude = jsonFile.results[0].latitude;
+
+        const WeatherApi =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,precipitation_probability_max,uv_index_max&hourly=temperature_2m,precipitation,wind_speed_10m,surface_pressure,visibility,wind_gusts_10m,wind_direction_10m,precipitation_probability&current=temperature_2m,apparent_temperature,is_day,weather_code,cloud_cover,surface_pressure,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto&past_days=3`;
+        
         return fetch(WeatherApi)
     })
 
     .then((response)=>{
-        if (!response.ok)
+        if (!DEVMODE) {
+            if (!response.ok)
             throw response;
-        console.log(response);
+
         return response.json();
+        }
+//=====DEvelopement=================================================================\\
+//Skip this .this() in dev
+        return Promise.resolve(response);
+//==================================================================================\\
     })
 
     .then(jsonFile => {
+//=====DEvelopement=================================================================\\
+        if (DEVMODE) {
+            return weatherData = jsonFile
+        }
+//==================================================================================\\
         weatherData = jsonFile;
-        console.log(weatherData);
+
+        console.log("ExtractionDone:",weatherData);
+        localStorage.setItem(
+            "WeatherApiFile",
+            JSON.stringify(weatherData)
+        );
+        
     })
 
     .catch((e)=>{
-        e.text().then((en)=>{console.log(en);
-        })
+        console.log("ERROR",e);
+        // e.text().then((en)=>{console.log(en);
+        // })
         // console.log("ERRORR:",e);
     });
+
+
