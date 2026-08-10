@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&family=Hind+Vadodara:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 </head>
 <body>
     
@@ -50,15 +50,39 @@
                 <li class="mainNavbarButton"><button class="navBut">Forecast</button></li>
                 <li class="mainNavbarButton"><button class="navBut">Air Quality</button></li>
             </ul>
-            <div class="underline"></div>
+            
         </nav>
-        
+        <div class="underline"></div>
         <div class="loadingAnimation">
         </div>
 
         <!-- CW = CurrentWeather -->
         <div class="CW">
-            <div class="CWGrid"></div>
+            <div class="BGfilter"></div>
+
+            <div class="CWhead">
+                <span class="head">Current Weather</span>
+                <span class="headTime">00:00am</span>
+            </div>
+            <div class="CWBox">
+                <div class="CityTempDiv">
+                    <h2 class="CityTemp">City, 00C</h2>
+                </div>
+                
+                <ul class="CWGridSystem">
+                    <li class="CWGridSystemLI"><span class="SurfacePressure">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="FeelsLike">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="CloudCover">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="Visiblity">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="WindSpeed">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="WindGust">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="Humidity">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="Elevation">SAMple: XXX</span></li>
+                    <li class="CWGridSystemLI"><span class="WeatherCode">SAMple: XXX</span></li>
+                </ul>
+                
+            </div>
+            
         </div>
 
         <div class="Forecast">
@@ -78,7 +102,7 @@
     </main>
     
     <script src="/API.js "></script>
-    <script src="/main.js"></script>
+    <!-- <script src="/main.js"></script> -->
     <script src="/style.js"></script>
 </body>
 </html>

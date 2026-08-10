@@ -2,7 +2,11 @@
     font-family: '1Font';
     src: url(/Assets/TwCenMTStdExtraBoldCond.otf);
 }
-
+:root{
+    --CWHead-Height: 38px;
+    --CWBody-Height: calc(675px - var(--CWHead-Height)); 
+    --CWHead-MarginLeft: 21px
+}
 *{
     padding: 0;
     margin: 0;
@@ -125,23 +129,104 @@ header{
     color: #474747;
     font-size: 20px;
 }
+
 .underline{
-    width: 93%;
-    margin-top: 5px;
+    margin: 5px 20px 0 20px;
+
     border: 1px solid rgba(0, 0, 0, 0.884);
     border-radius: 1px;
+    
 }
-
 .CW{
     margin-top: 25vw;
-    width: 100vw;height: 100vh;
+    width: 100vw;height: 675px;
+
     background-image: url(/Assets/1598622879_412187.jpg);
     background-size: cover;
-    background-position: 0;
-}
-.CWGrid{
-    height: inherit;width: inherit;
-    background-color: rgba(148, 255, 255, 0.3);
-    backdrop-filter: blur(2px);
+    background-position: 0% 0%;
 
+    position: relative;
+    z-index: 0;
+}
+.CWhead{
+    /* width: calc(100% - 2*var(--CWHead-MarginLeft)); */
+    height: calc(var(--CWHead-Height));
+    margin: 0 var(--CWHead-MarginLeft) 0 var(--CWHead-MarginLeft);
+    
+    border-bottom: 2px solid black;
+    border-radius: 2px;
+
+    position: absolute;
+    left: 0;right: 0;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.head, .headTime{
+    font-weight: bold;
+    font-size: 14px;
+    font-family: Inter;
+}
+.BGfilter{
+    height: 675px;width: 100vw;
+    background-color: #bdfffc45;
+    backdrop-filter: blur(4px);
+
+    position: absolute;
+    z-index: 1;
+}
+
+.CWBox{
+    height: var(--CWBody-Height);width: inherit;
+    
+    /* display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: 2fr 1fr 1fr; */
+
+    position: absolute;
+    top:var(--CWHead-Height);
+    z-index: 2;
+}
+.CityTempDiv{
+    margin-bottom: 95px;
+    width: auto;height: 225px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.CityTemp{
+    width: 507px;height: 145px;
+
+    display: flex;
+    justify-content: center;
+
+    font-size: 96px;
+    font-family: Inter;
+    font-weight: 500;
+}
+.CWGridSystem{
+    width: auto;height: 317px;
+    
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(5,1fr);
+
+
+}
+.CWGridSystemLI{
+    text-align: center;
+    
+    font-family: "Hind Vadodara";
+    font-weight: 600;
+}
+
+.WeatherCode{
+    
+    text-align: left;
+
+    grid-row: 1/2;
+    grid-column: 1/3;
 }

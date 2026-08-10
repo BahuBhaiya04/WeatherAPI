@@ -55,7 +55,7 @@ localStorage.setItem(
         longitude = jsonFile.results[0].longitude;
         latitude = jsonFile.results[0].latitude;
 
-        const WeatherApi =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,precipitation_probability_max,uv_index_max&hourly=temperature_2m,precipitation,wind_speed_10m,surface_pressure,visibility,wind_gusts_10m,wind_direction_10m,precipitation_probability&current=temperature_2m,apparent_temperature,is_day,weather_code,cloud_cover,surface_pressure,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto&past_days=3`;
+        const WeatherApi =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,precipitation_probability_max,uv_index_max&hourly=temperature_2m,precipitation,wind_speed_10m,surface_pressure,visibility,wind_gusts_10m,wind_direction_10m,precipitation_probability&current=relative_humidity_2m,temperature_2m,apparent_temperature,is_day,weather_code,cloud_cover,surface_pressure,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto&past_days=3`;
         
         return fetch(WeatherApi)
     })
@@ -76,7 +76,7 @@ localStorage.setItem(
     .then(jsonFile => {
 //=====DEvelopement=================================================================\\
         if (DEVMODE) {
-            return weatherData = jsonFile
+            return weatherData = jsonFile;
         }
 //==================================================================================\\
         weatherData = jsonFile;
